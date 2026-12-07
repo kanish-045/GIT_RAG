@@ -2,6 +2,8 @@ package com.example.Git_RAG.service;
 
 import com.example.Git_RAG.dto.UserProfileResponse;
 import com.example.Git_RAG.entity.User;
+import com.example.Git_RAG.repository.ConnectedRepositoryRepository;
+import com.example.Git_RAG.repository.IndexedFileRepository;
 import com.example.Git_RAG.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -23,8 +25,16 @@ class UserServiceTest {
     @Autowired
     private UserRepository userRepository;
 
+    @Autowired
+    private ConnectedRepositoryRepository connectedRepositoryRepository;
+
+    @Autowired
+    private IndexedFileRepository indexedFileRepository;
+
     @BeforeEach
     void setUp() {
+        indexedFileRepository.deleteAll();
+        connectedRepositoryRepository.deleteAll();
         userRepository.deleteAll();
     }
 

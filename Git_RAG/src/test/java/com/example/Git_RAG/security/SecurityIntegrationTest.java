@@ -1,6 +1,8 @@
 package com.example.Git_RAG.security;
 
 import com.example.Git_RAG.entity.User;
+import com.example.Git_RAG.repository.ConnectedRepositoryRepository;
+import com.example.Git_RAG.repository.IndexedFileRepository;
 import com.example.Git_RAG.repository.UserRepository;
 import com.example.Git_RAG.service.UserService;
 import org.junit.jupiter.api.BeforeEach;
@@ -37,10 +39,18 @@ class SecurityIntegrationTest {
     @Autowired
     private UserRepository userRepository;
 
+    @Autowired
+    private ConnectedRepositoryRepository connectedRepositoryRepository;
+
+    @Autowired
+    private IndexedFileRepository indexedFileRepository;
+
     private User savedUser;
 
     @BeforeEach
     void setUp() {
+        indexedFileRepository.deleteAll();
+        connectedRepositoryRepository.deleteAll();
         userRepository.deleteAll();
         savedUser = userService.upsertGitHubUser(
                 998877L,

@@ -54,6 +54,7 @@ class GitHubControllerTest {
                         false,
                         "main",
                         "https://github.com/octocat/git-rag",
+                        "Java",
                         Instant.parse("2026-01-15T10:30:00Z")
                 )),
                 1,

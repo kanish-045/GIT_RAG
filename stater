@@ -1,0 +1,7 @@
+$env:DB_USER=;
+$env:DB_PASSWORD=;
+$env:GITHUB_CLIENT_ID=;
+$env:GITHUB_CLIENT_SECRET=cbeb6209b755bd00c0e3705a614a1883114795b7;
+# Generate a valid 32-byte Base64 AES key directly in PowerShell and assign it
+$bytes = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+$env:APP_TOKEN_ENCRYPTION_KEY = "N4hiIKh5l/FZknC8ksOIrUBzjnrSt3BED2fiUOzsznk="

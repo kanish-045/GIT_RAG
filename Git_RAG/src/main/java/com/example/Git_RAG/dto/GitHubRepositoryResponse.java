@@ -13,6 +13,7 @@ public record GitHubRepositoryResponse(
         boolean isPrivate,
         String defaultBranch,
         String htmlUrl,
+        String language,
         Instant updatedAt
 ) {
 }

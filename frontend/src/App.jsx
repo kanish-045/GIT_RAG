@@ -12,8 +12,12 @@ function getInitialAuthError() {
   return '';
 }
 
-function replacePath(path) {
-  if (window.location.pathname !== path) {
+function replacePath(path, { preserveSearch = false } = {}) {
+  const targetUrl = preserveSearch ? `${path}${window.location.search}` : path;
+  const currentUrl = `${window.location.pathname}${window.location.search}`;
+  if (currentUrl !== targetUrl && window.location.pathname !== path) {
+    window.history.replaceState({}, '', targetUrl);
+  } else if (!preserveSearch && window.location.search && window.location.pathname === path) {
     window.history.replaceState({}, '', path);
   }
 }
@@ -32,7 +36,7 @@ export default function App() {
         if (profile) {
           setUser(profile);
           setAuthError('');
-          replacePath('/dashboard');
+          replacePath('/dashboard', { preserveSearch: true });
         } else {
           setUser(null);
           replacePath('/login');
